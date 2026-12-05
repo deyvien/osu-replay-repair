@@ -1,0 +1,50 @@
+name: Build Windows app
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - run: python -m pip install -r requirements-build.txt
+      - run: python -m unittest -v test_repair
+      - run: python build.py
+      - name: Test packaged app on synthetic data
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath .\dist\OsuReplayRepair.exe -ArgumentList '--self-test packaged-test.json' -Wait -PassThru -WindowStyle Hidden
+          if ($p.ExitCode -ne 0) { throw 'Packaged app failed' }
+          $result = Get-Content packaged-test.json -Raw | ConvertFrom-Json
+          if (-not $result.passed) { throw 'Packaged verification failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OsuReplayRepair-windows-x64
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: OsuReplayRepair-windows-x64
+          path: release
+      - name: Publish tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --notes-file RELEASE_NOTES.md --title "$GITHUB_REF_NAME"
