@@ -43,7 +43,7 @@ python -m venv .venv
 dist\OsuReplayRepair.exe --self-test packaged-test.json
 ```
 
-`build.py` produces a single-file Windows executable and a release ZIP with this README and the license. The executable is currently unsigned. Build artifacts, backups, private scans, and machine-specific files must not be committed.
+`build.py` produces a single-file Windows executable and a release ZIP with this README and the application and bundled-runtime licenses. The executable is currently unsigned. Build artifacts, backups, private scans, and machine-specific files must not be committed.
 
 For a read-only audit:
 

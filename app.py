@@ -10,7 +10,7 @@ import tkinter as tk
 from tkinter import ttk,filedialog,messagebox
 import repair
 
-VERSION='0.1.0'
+VERSION='0.1.1'
 
 class App:
     def __init__(self,root,auto_prompt=True,closed_guard=repair.assert_osu_closed):
