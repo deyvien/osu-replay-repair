@@ -29,6 +29,7 @@ jobs:
         with:
           name: OsuReplayRepair-windows-x64
           path: |
+            dist/OsuReplayRepair.exe
             dist/*.zip
             dist/SHA256SUMS.txt
   release:

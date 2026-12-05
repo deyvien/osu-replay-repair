@@ -2,7 +2,7 @@
 
 A standalone Windows app that restores missing local replay entries in **osu!stable's `scores.db`**. It supports replay headers for osu!, taiko, catch, and mania. It does not need the Practice Client, OBS, an API key, or a Python installation when using the packaged executable.
 
-**[Download the Windows app](https://github.com/deyvien/osu-replay-repair/releases/latest)** — extract the ZIP and run `OsuReplayRepair.exe`.
+**[Download OsuReplayRepair.exe](https://github.com/deyvien/osu-replay-repair/releases/latest/download/OsuReplayRepair.exe)** and run it directly. No installation or extraction is required. A ZIP with documentation and license files is also available on the [release page](https://github.com/deyvien/osu-replay-repair/releases/latest).
 
 ## Use
 
